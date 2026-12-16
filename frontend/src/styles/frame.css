@@ -1,0 +1,25 @@
+/* Keep one rounded viewport frame in place while the complete site scrolls inside it. */
+html{height:100%;overflow:hidden}
+body{height:100%;overflow:hidden;background:var(--navbar-bg)}
+#app{
+  --frame-inset:7px;
+  --frame-radius:29px;
+  --frame-edge:calc(var(--frame-inset) + 1px);
+  --nav-height:0px;
+  position:fixed;
+  inset:var(--frame-inset);
+  overflow-x:hidden;
+  overflow-y:auto;
+  border:1px solid var(--navbar-bg);
+  border-radius:var(--frame-radius);
+  background:var(--cream);
+  scroll-behavior:smooth;
+  scroll-padding-top:var(--nav-height);
+  overscroll-behavior:contain;
+  scrollbar-width:none;
+}
+#app::-webkit-scrollbar{display:none}
+#app [id]{scroll-margin-top:20px}
+#app .landing>section[id]{scroll-margin-top:calc(-1 * var(--nav-height))}
+.auth-screen{min-height:calc(100vh - 14px)}
+@media(max-width:760px){#app{--frame-inset:4px;--frame-radius:19px}}

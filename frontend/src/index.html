@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#031b18" />
+    <meta name="description" content="Find the people who make your celebration unforgettable." />
+    <link rel="icon" href="assets/mark.svg" />
+    <title>Vendeze — Plan. Book. Celebrate.</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/themes.css" />
+    <link rel="stylesheet" href="styles/navigation.css" />
+    <link rel="stylesheet" href="styles/frame.css" />
+    <link rel="stylesheet" href="styles/type-scale.css" />
+    <link rel="stylesheet" href="styles/hero-image.css" />
+    <link rel="stylesheet" href="styles/footer.css" />
+    <link rel="stylesheet" href="styles/pages.css" />
+    <script src="scripts/catalog.js" defer></script>
+    <script src="scripts/model.js" defer></script>
+    <script src="scripts/ui.js" defer></script>
+    <script src="scripts/marketplace.js" defer></script>
+    <script src="scripts/planner.js" defer></script>
+    <script src="scripts/business.js" defer></script>
+    <script src="scripts/accounts.js" defer></script>
+    <script src="scripts/staff.js" defer></script>
+    <link rel="stylesheet" href="styles/landing.css" />
+    <script src="scripts/landing.js" defer></script>
+    <script src="scripts/app.js" defer></script>
+  </head>
+  <body>
+    <div id="app">
+      <div class="app-loading">Getting your celebration ready…</div>
+      <noscript>This Vendeze UI prototype needs JavaScript enabled.</noscript>
+    </div>
+    <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+    <div id="feedback" role="status"></div>
+    <template id="home-template">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Vendeze home"><span class="brand-mark">v</span>vendeze</a>
+        <nav class="nav-links" aria-label="Landing page">
+          <a href="#features">Features</a>
+          <a href="#services">Services</a>
+          <a href="#how">How it works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="glow-button" href="#/explore">Find vendors <span aria-hidden="true">↗</span></a>
+      </header>
+      <main class="landing">
+        <section id="home" class="hero-shell night is-active">
+          <div class="focus-lights" aria-hidden="true">
+            <div class="focus-light left"></div>
+            <div class="focus-light right"></div>
+          </div>
+          <div class="hero-stage">
+            <div class="hero-copy">
+              <a class="intro-pill" href="#services"><b>Local</b> Six services in Batticaloa <span aria-hidden="true">→</span></a>
+              <h1>Every detail,<br><span>beautifully planned.</span></h1>
+              <p>Find local vendors, compare packages and plan your celebration in Batticaloa, all in one place.</p>
+              <div class="hero-actions">
+                <a class="glow-button" href="#/explore">Find vendors <span aria-hidden="true">↗</span></a>
+                <a class="tour-link" href="#how">See how it works <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="hero-meta"><span>Explore</span><a href="#/explore?cat=venue"><i data-icon="venue"></i> Venues</a><b>·</b><a href="#/explore?cat=photo"><i data-icon="photo"></i> Photography</a><b>·</b><a href="#/login">Role themes ↗</a></div>
+            </div>
+            <div class="preview-label">Event calendar · Check availability</div>
+            <div class="hero-art">
+              <div id="hero-calendar" class="hero-calendar"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="landing-block" id="features">
+          <div class="measure">
+            <header class="section-heading">
+              <div class="caption">Features</div>
+              <h2>All the details.<br><span>One simple plan.</span></h2>
+              <p>Keep your guest list, local vendors and quotes together, from the first idea to the final booking.</p>
+            </header>
+            <div class="metrics night">
+              <h3>Start with a date. <span>See who’s free, what they offer and how much it will cost.</span></h3>
+              <div class="metric-grid"></div>
+            </div>
+            <div class="feature-tiles">
+              <article class="feature span-two" id="discover">
+                <div class="feature-visual">
+                  <form class="finder" data-form="search">
+                    <div class="window-bar"><i></i><i></i><i></i> <span>Vendeze · Vendor search</span></div>
+                    <label><i data-icon="search"></i><input name="q" type="search" aria-label="Vendor or service" placeholder="Try photography"></label>
+                    <label><i data-icon="pin"></i><input name="area" aria-label="Location" placeholder="Batticaloa"></label>
+                    <button type="submit" aria-label="Search vendors">→</button>
+                  </form>
+                </div>
+                <h3>Find someone nearby.</h3>
+                <p>Search by name, service or area. Add your event date to see which vendors are available.</p>
+              </article>
+              <article class="feature">
+                <div class="feature-visual favorite-list"></div>
+                <h3><a href="#/saved">Keep a shortlist. ↗</a></h3>
+                <p>Tap a heart to save a vendor. Come back when you’re ready to choose.</p>
+              </article>
+              <article class="feature evergreen">
+                <div class="feature-visual">
+                  <div class="hold-sample"><i data-icon="calendar"></i>
+                    <div>Reservation <b>24 hours</b></div><div>Advance <b>25%</b></div><div>Bundle savings <b>5–10%</b></div>
+                  </div>
+                </div>
+                <h3><a href="#/holds">Hold your date. ↗</a></h3>
+                <p>Keep a package for a day while you check the details with your family.</p>
+              </article>
+              <article class="feature span-two">
+                <div class="feature-visual comparison"></div>
+                <h3><a href="#/compare">Compare side by side. ↗</a></h3>
+                <p>Check starting prices, ratings and availability for up to three vendors before you decide.</p>
+              </article>
+            </div>
+            <div id="vendors"><div id="local-favorites" class="listing-grid"></div></div>
+            <div class="announcements"></div>
+          </div>
+        </section>
+        <section class="landing-block lined" id="services">
+          <div class="measure duo">
+            <header class="section-heading">
+              <div class="caption">Services</div>
+              <h2>Find your<br><span>people.</span></h2>
+              <p>From the venue to the last song, see what local teams offer and where their prices start.</p>
+              <a class="inline-link" href="#/explore">Browse all vendors →</a>
+            </header>
+            <nav id="categories" aria-label="Browse by service"></nav>
+          </div>
+        </section>
+
+        <section class="landing-block lined" id="how">
+          <div class="measure">
+            <header class="section-heading">
+              <div class="caption">How it works</div>
+              <h2>From a date <span>to a plan.</span></h2>
+              <p>Follow a couple planning their reception in Kallady. See how to pick a package and send a booking request.</p>
+            </header>
+            <div class="walkthrough" aria-label="Event planning walkthrough" role="group">
+              <div class="tour-screen">
+                <div class="tour-top"><span class="brand-mark">v</span> Vendeze <span>Event planner</span></div>
+                <div class="tour-window">
+                  <div class="window-bar"><i></i><i></i><i></i><span>Vendeze · Lagoon reception</span></div>
+                  <div class="tour-scene"></div>
+                </div>
+                <button class="play-center" type="button" aria-label="Play walkthrough"></button>
+              </div>
+              <div class="playback">
+                <button type="button" class="play-toggle" aria-label="Play walkthrough"></button>
+                <div class="tour-track">
+                  <div><strong class="chapter-title"></strong><span class="tour-time"></span></div>
+                  <input type="range" min="0" max="18" step="0.1" value="0" aria-label="Walkthrough position">
+                </div>
+              </div>
+            </div>
+            <div class="guide">
+              <article>
+                <div class="guide-art" data-step="0"></div>
+                <h3><b>1</b><a href="#/plan-edit">Set the date</a></h3>
+                <p>Choose your occasion, date, guest count and location. These details shape every estimate.</p>
+              </article>
+              <article>
+                <div class="guide-art" data-step="1"></div>
+                <h3><b>2</b><a href="#/explore">Choose a package</a></h3>
+                <p>Check what’s included, message the vendor and hold your preferred package for 24 hours.</p>
+              </article>
+              <article>
+                <div class="guide-art" data-step="2"></div>
+                <h3><b>3</b><a href="#/checkout">Review your request</a></h3>
+                <p>Check the total and add a note. Each vendor replies separately in your bookings.</p>
+              </article>
+            </div>
+            <div class="guide-note" id="vendors-cta">
+              <div><span class="caption">For vendors</span><span>① Create a profile</span><span>② Add packages</span><span>③ Manage requests</span></div>
+              <p>Already have a business profile? <a href="#/vendor-dashboard">Open your vendor dashboard ↗</a></p>
+            </div>
+            <div class="guide-links"><a class="glow-button" href="#/plan">My event ↗</a><span>Offering a service? <a href="#/register?role=vendor">List your business</a></span></div>
+          </div>
+        </section>
+
+        <section id="pricing" class="landing-block night">
+          <div class="measure">
+            <header class="section-heading">
+              <div class="caption">Pricing</div>
+              <h2>One estimate. <span>Every detail.</span></h2>
+              <p>Save 5% on two services or 10% on three or more.</p>
+            </header>
+            <div id="bundle"></div>
+            <p class="price-fine">Sample prices in Sri Lankan rupees. Opening this example creates a separate event. No payment is taken.</p>
+          </div>
+        </section>
+        <section class="landing-block" id="faq">
+          <div class="measure duo">
+            <header class="section-heading">
+              <div class="caption">FAQ</div>
+              <h2>Questions,<br><span>answered.</span></h2>
+            </header>
+            <div class="questions">
+              <details name="question" open>
+                <summary>How do I start planning?</summary>
+                <p>Open <a href="#/plan-edit/new">New event</a> and add your date, time, location and guest count. Vendeze uses these details to check availability and calculate prices per guest.</p>
+              </details>
+              <details name="question"><summary>Can I compare vendors before booking?</summary><p>Yes. Choose Compare on up to three listings in <a href="#/explore">Explore</a>. You’ll see their starting rates, ratings and availability together.</p></details>
+              <details name="question"><summary>How long does a hold last?</summary><p>A hold lasts 24 hours. You can hold one vendor per service for each event. Choosing another vendor for that service replaces your first choice.</p></details>
+              <details name="question"><summary>How do bundle discounts work?</summary><p>Two services in one request save 5% of the subtotal. Three or more save 10%. Your total updates as you change the services on hold.</p></details>
+              <details name="question"><summary>When is the balance due?</summary><p>The example checkout offers a 25% advance rounded to the nearest LKR 100 or the full amount. The balance is due on the event date unless the package allows payment after delivery.</p></details>
+              <details name="question"><summary>What happens after I send a request?</summary><p>Check <a href="#/bookings">My bookings</a> for each vendor’s reply. If someone declines, you can look for a replacement without changing your other requests.</p></details>
+              <details name="question"><summary>Does this preview make real bookings?</summary><p>No. Your event details, saved vendors, messages and demo requests stay in this browser. The preview does not contact businesses or collect payments.</p></details>
+            </div>
+          </div>
+        </section>
+      </main>
+    </template>
+
+    <template id="footer-template">
+      <footer class="site-footer">
+        <div class="footer-columns">
+          <div class="footer-intro">
+            <a class="brand" href="#home" aria-label="Vendeze home">
+              <span class="brand-mark" aria-hidden="true">v</span>vendeze
+            </a>
+            <p>Find local vendors and plan your celebration in Batticaloa.</p>
+            <dl class="footer-facts">
+              <dt>Location</dt>
+              <dd>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+                </svg>
+                Batticaloa <span aria-hidden="true">·</span> Sri Lanka
+              </dd>
+              <dt>Services</dt><dd>6 categories</dd>
+              <dt>Currency</dt><dd>LKR</dd>
+            </dl>
+            <a class="footer-contact" href="mailto:support@vendeze.lk" aria-label="Email Vendeze support" title="support@vendeze.lk">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
+              </svg>
+            </a>
+          </div>
+          <nav aria-label="Explore Vendeze">
+            <h2>Explore</h2>
+            <a href="#/explore">All vendors</a>
+            <a href="#categories">Categories</a>
+            <a href="#local-favorites">Local favorites</a>
+            <a href="#how">How it works</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+          <nav aria-label="My event">
+            <h2>My event</h2>
+            <a href="#/plan">Event planner</a>
+            <a href="#/saved">Saved vendors</a>
+            <a href="#/holds">My holds</a>
+            <a href="#/bookings">My bookings</a>
+          </nav>
+          <nav aria-label="Account">
+            <h2>Account</h2>
+            <a href="#/login">Switch role &amp; theme</a>
+            <a href="#/views">All workspaces</a>
+            <a href="#/notifications">Notifications</a>
+            <a href="#/vendor-dashboard">For vendors <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+        <div class="footer-credits">
+          <small>© 2026 Vendeze. All rights reserved.</small>
+          <a href="#home">Back to top
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20V4m-7 7 7-7 7 7"/>
+            </svg>
+          </a>
+        </div>
+        <svg class="footer-wordmark" viewBox="0 0 733 133" aria-hidden="true" focusable="false">
+          <title>vendeze</title>
+          <defs>
+            <linearGradient id="footer-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="133">
+              <stop offset="0" stop-color="#dec6a9"/>
+              <stop offset=".28" stop-color="#d1b99d"/>
+              <stop offset=".61" stop-color="#b2a187" stop-opacity=".78"/>
+              <stop offset="1" stop-color="#98896b" stop-opacity=".18"/>
+            </linearGradient>
+            <radialGradient id="footer-light">
+              <stop offset="0" stop-color="#fff9df"/>
+              <stop offset=".22" stop-color="#ffe6b8" stop-opacity=".88"/>
+              <stop offset=".55" stop-color="#ffca80" stop-opacity=".42"/>
+              <stop offset="1" stop-color="#ffbe72" stop-opacity="0"/>
+            </radialGradient>
+            <path id="footer-e" fill-rule="evenodd" d="M104 94H26c2 17 12 26 28 26 12 0 20-5 24-14l24 3c-6 21-23 33-49 33C21 142 0 121 0 87s22-55 52-55c33 0 52 23 52 55ZM26 76h52C77 62 67 53 52 53S28 62 26 76Z"/>
+          </defs>
+          <mask id="footer-letters" maskUnits="userSpaceOnUse" x="0" y="0" width="733" height="133" fill="white" fill-rule="evenodd">
+            <path d="M0 34h28l25 77 25-77h28L68 140H38Z"/>
+            <use href="#footer-e" x="101"/>
+            <path d="M211 34h25l1 15c7-11 19-17 34-17 24 0 39 16 39 43v65h-27V79c0-16-7-24-21-24-15 0-24 11-24 28v57h-27Z"/>
+            <path d="M396 0h27v140h-25l-1-14c-7 10-19 16-34 16-28 0-47-22-47-55s19-55 47-55c15 0 26 6 33 16ZM397 87c0-20-10-32-27-32s-27 12-27 32 10 32 27 32 27-12 27-32Z"/>
+            <use href="#footer-e" x="429"/>
+            <path d="M535 34h91v20l-58 64h59v22h-94v-20l58-64h-56Z"/>
+            <use href="#footer-e" x="629"/>
+          </mask>
+          <g mask="url(#footer-letters)">
+            <rect width="733" height="133" fill="url(#footer-gold)"/>
+            <circle class="footer-glow" r="62" fill="url(#footer-light)"/>
+          </g>
+        </svg>
+      </footer>
+    </template>
+  </body>
+</html>

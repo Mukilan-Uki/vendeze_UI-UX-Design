@@ -1,0 +1,17 @@
+/* Shared Vendeze palette and document defaults. */
+:root {
+  --cream:#f6f3ee;
+  --ink:#0d1513;
+  --muted:#77817e;
+  --line:rgba(255,255,255,.13);
+  --ivory:#f3eee7;
+  --rule:#e6dfd4;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a {color:inherit;text-decoration:none}
+button,input {font:inherit}
+.brand {display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:650;letter-spacing:-.04em}
+.brand-mark {width:28px;height:28px;border-radius:7px;background:#005349;color:#ffdfbd;display:inline-grid;place-items:center;font-size:19px;font-weight:800;line-height:1}
+
